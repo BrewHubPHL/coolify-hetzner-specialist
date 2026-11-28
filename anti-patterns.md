@@ -50,6 +50,18 @@ Discover corrupt backups during incident.
 ### ❌ Building heavy images on tiny VPS without build server
 OOM during deploy — use external build server or GitHub Actions.
 
+### ❌ Building heavy images on the app box at all
+Even when it fits, every redeploy runs a full `pip install` next to live traffic. Build in CI, push to a registry, pull on the box.
+
+### ❌ Plain Redeploy to pick up a new image at an unchanged commit
+Coolify reuses the cached image for that app+SHA. Use Force Rebuild.
+
+### ❌ Compose-stack Postgres trusted to Coolify DB backups
+A raw Compose app's database isn't a Coolify DB resource. Run your own `pg_dump` → off-box job and alert on its freshness.
+
+### ❌ `tailscale serve --https=443` on a Coolify host
+Collides with Traefik on :443 — whichever binds second at boot loses. Use a high port.
+
 ## Agents
 
 ### ❌ Quoting Coolify install script from memory

@@ -44,10 +44,11 @@ Precedence: explicit docker CMD args > `APP_COMMAND` > default gunicorn.
 
 | Runtime | Doppler config |
 |---------|----------------|
-| Python on Coolify | `brewhub/prd_python` |
+| Python on Coolify | `myapp/prd_python` |
 | Next.js (if on Coolify) | project-specific — prefer edge Worker for customer app |
+| Edge / Worker runtime | its own config (synced onto the Workers at deploy, or fetched at runtime) |
 
-**Disjoint configs** — Python secrets don't belong in Netlify projection config.
+**Disjoint configs** — Python secrets don't belong in another runtime's config (e.g. your edge/Worker config), and vice versa.
 
 ## Coolify env UI trap
 
